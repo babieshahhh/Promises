@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  background: linear-gradient(to bottom, #fff5f7, #ffeef3);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Envelope Screen */
+
+#envelope-screen {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ffeef3, #ffdbe6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 10;
+}
+
+.envelope {
+  width: 200px;
+  height: 130px;
+  background: #ffc9d8;
+  position: relative;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: -65px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 65px solid #ffb6c9;
+}
+
+.tap {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Diary */
+
+#diary {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  display: none; /* IMPORTANT */
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 40px 28px 90px 28px;
+  box-sizing: border-box;
+  background: #fffdfd;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  overflow-y: auto;
+
+  opacity: 0;
+  transform: rotateY(90deg);
+  transition: all 0.6s ease;
+  pointer-events: none;
+}
+
+.page.active {
+  opacity: 1;
+  transform: rotateY(0deg);
+  pointer-events: auto;
+}
+
+h2 {
+  text-align: center;
+  color: #444;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+p {
+  line-height: 1.8;
+  color: #555;
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+button {
+  margin-top: 30px;
+  align-self: center;
+  padding: 10px 22px;
+  border: none;
+  background: #ffc9d8;
+  color: #444;
+  border-radius: 20px;
+  cursor: pointer;
+
+  position: sticky;
+  bottom: 20px;
+}
+
+/* Final Screen */
+
+#final {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ffeef3, #ffdbe6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Envelope -->
+
+<div id="envelope-screen" onclick="openEnvelope()">
+  <div class="envelope"></div>
+  <div class="tap">tap to open</div>
+</div>
+
+<!-- Diary -->
+
+<div id="diary">
+
+  <div class="page active">
+    <h2>Promise Day</h2>
+    <p>
+      I don’t know what life is going to look like for us.<br><br>
+      I don’t know how loud the world will get.<br><br>
+      I don’t know how hard it might become.<br><br>
+      But I know this… I keep choosing you.
+    </p>
+    <button onclick="nextPage()">turn page</button>
+  </div>
+
+  <!-- rest of your pages unchanged -->
+
+  <div class="page">
+    <h2>How you became home</h2>
+    <p>
+      You prioritise me in rooms where I know I’m not the easiest choice.<br><br>
+      And you do it so naturally that it scares me how safe I feel.<br><br>
+      You never make me feel like I’m “too much.”<br>
+      You never make loving me feel like a burden.<br><br>
+      Somewhere along the way… you stopped being a person in my life<br>
+      and became a place I return to.
+    </p>
+    <button onclick="nextPage()">turn page</button>
+  </div>
+
+  <div class="page">
+    <h2>The day I almost lost you</h2>
+    <p>
+      When everything happened… when my parents called you<br>
+      and asked you to leave my life… I thought that was it.<br><br>
+      I thought love sometimes ends not because people stop caring<br>
+      but because the world makes it impossible to stay.<br><br>
+      I don’t talk about that day much.<br>
+      But it’s the day I realised how much of my heart lives with you.<br><br>
+      And how terrifying it would be to exist in a world where you weren’t in it.
+    </p>
+    <button onclick="nextPage()">turn page</button>
+  </div>
+
+  <div class="page">
+    <h2>When you go silent</h2>
+    <p>
+      You shut down when someone is upset with you.<br>
+      You go quiet like you’re trying not to take up space.<br><br>
+      I notice it.<br>
+      Even when you think I don’t.<br><br>
+      I promise I won’t mistake your silence for distance.<br>
+      I won’t assume you’re pulling away.<br><br>
+      I’ll stay patient.<br>
+      I’ll reach for you.<br>
+      I’ll remind you that you don’t have to disappear to be loved.
+    </p>
+    <button onclick="nextPage()">turn page</button>
+  </div>
+
+  <div class="page">
+    <h2>The promise that scares me</h2>
+    <p>
+      I want to marry you.<br>
+      I want to build a life with you.<br><br>
+      Not someday in a dream world.<br>
+      In this one.<br><br>
+      I’m scared.<br>
+      Not of loving you. Never that.<br><br>
+      I’m scared of the noise.<br>
+      The resistance.<br>
+      The families.<br>
+      The questions.<br><br>
+      But even with that fear…<br>
+      I still see a future where I wake up next to you and call it home.
+    </p>
+    <button onclick="nextPage()">turn page</button>
+  </div>
+
+  <div class="page">
+    <h2>I choose you</h2>
+    <p>
+      I choose you when life is calm.<br><br>
+      I choose you when life is complicated.<br><br>
+      I choose you when the world is loud.<br><br>
+      I choose you when we feel small.<br><br>
+      I choose you when we’re strong.<br>
+      I choose you when we’re struggling.<br><br>
+      I choose you.<br>
+      Again.<br>
+      And again.<br>
+      And again.
+    </p>
+    <button onclick="showFinal()">open last page</button>
+  </div>
+
+</div>
+
+<!-- Final Screen -->
+
+<div id="final">
+  <div>
+    <h1>Always you.</h1>
+    <p>
+      No matter what comes.<br>
+      No matter who stands against us.<br><br>
+      I’m still here.<br>
+      Choosing you.
+      Happy Promise Day, my love
+    </p>
+  </div>
+</div>
+
+<script>
+
+function openEnvelope() {
+  document.getElementById("envelope-screen").style.display = "none";
+  document.getElementById("diary").style.display = "block"; // THIS was missing
+}
+
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage() {
+  pages[currentPage].classList.remove("active");
+  currentPage++;
+  pages[currentPage].classList.add("active");
+}
+
+function showFinal() {
+  pages[currentPage].classList.remove("active");
+  document.getElementById("final").style.display = "flex";
+}
+
+</script>
+
+</body>
+</html>
